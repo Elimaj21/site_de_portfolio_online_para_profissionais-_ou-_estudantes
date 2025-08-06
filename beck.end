@@ -1,0 +1,258 @@
+from datetime import datetime
+
+# Simulação de armazenamento de dados
+usuarios = []
+portfolios = []
+projetos = []
+avaliacoes = []
+
+# Classe para Usuario
+class Usuario:
+    def __init__(self, id_usuario, nome, email, senha, tipo_usuario, data_cadastro):
+        self.id_usuario = id_usuario
+        self.nome = nome
+        self.email = email
+        self.senha = senha
+        self.tipo_usuario = tipo_usuario
+        self.data_cadastro = data_cadastro
+
+    # Método para exibir os detalhes do usuário
+    def exibir_dados(self):
+        print(f"\n--- Detalhes do Usuário ---")
+        print(f"ID de usuário: {self.id_usuario}")
+        print(f"Nome: {self.nome}")
+        print(f"E-mail: {self.email}")
+        print(f"Tipo de usuário: {self.tipo_usuario}")
+        print(f"Data de cadastro: {self.data_cadastro}")
+
+# Função para criar um usuário
+def criar_usuario():
+    id_usuario = input("Digite seu ID de usuário: ")
+    nome = input("Digite seu nome: ")
+    email = input("Digite seu e-mail: ")
+    senha = input("Digite sua senha: ")
+    tipo_usuario = input("Digite seu tipo de usuário (ex: Estudante ou Profissional): ")
+    data_cadastro = datetime.now().strftime("%Y-%m-%d")
+    
+    # Criando o usuário
+    usuario = Usuario(id_usuario, nome, email, senha, tipo_usuario, data_cadastro)
+    usuarios.append(usuario)
+    print(f"\nUsuário '{nome}' criado com sucesso!")
+
+    # Exibindo os dados formatados
+    usuario.exibir_dados()
+
+    # Exibir a lista de usuários
+    listar_usuarios()
+
+# Função para criar um portfólio
+def criar_portfolio():
+    id_portfolio = len(portfolios) + 1
+    id_usuario = input("ID do usuário (referente ao usuário existente): ")
+    titulo = input("Título do portfólio: ")
+    descricao = input("Descrição do portfólio: ")
+    data_cadastro = datetime.now().strftime("%Y-%m-%d")
+    
+    # Criando o portfólio
+    portfolio = Portfolio(id_portfolio, id_usuario, titulo, descricao, data_cadastro)
+    portfolios.append(portfolio)
+    print(f"\nPortfólio '{titulo}' criado com sucesso!")
+
+    # Exibindo os dados do portfólio
+    print(f"ID do portfólio: {portfolio.id_portfolio}")
+    print(f"Título do portfólio: {portfolio.titulo}")
+    print(f"Descrição: {portfolio.descricao}")
+    print(f"Data de criação: {portfolio.data_cadastro}")
+
+    # Exibir a lista de portfólios
+    listar_portfolios()
+
+# Classe para Portfólio
+class Portfolio:
+    def __init__(self, id_portfolio, id_usuario, titulo, descricao, data_cadastro):
+        self.id_portfolio = id_portfolio
+        self.id_usuario = id_usuario
+        self.titulo = titulo
+        self.descricao = descricao
+        self.data_cadastro = data_cadastro
+
+# Função para criar um projeto
+def criar_projeto():
+    id_projeto = len(projetos) + 1
+    id_portfolio = input("ID do portfólio (referente ao portfólio existente): ")
+    titulo = input("Título do projeto: ")
+    descricao = input("Descrição do projeto: ")
+    data_inicio = input("Data de início (YYYY-MM-DD): ")
+    data_fim = input("Data de fim (YYYY-MM-DD): ")
+    link = input("Link do projeto: ")
+    
+    # Criando o projeto
+    projeto = Projeto(id_projeto, id_portfolio, titulo, descricao, data_inicio, data_fim, link)
+    projetos.append(projeto)
+    print(f"\nProjeto '{titulo}' criado com sucesso!")
+
+    # Exibindo os dados do projeto
+    print(f"ID do projeto: {projeto.id_projeto}")
+    print(f"Título do projeto: {projeto.titulo}")
+    print(f"Descrição: {projeto.descricao}")
+    print(f"Data de início: {projeto.data_inicio}")
+    print(f"Data de fim: {projeto.data_fim}")
+    print(f"Link: {projeto.link}")
+
+    # Exibir a lista de projetos
+    listar_projetos()
+
+# Classe para Projeto
+class Projeto:
+    def __init__(self, id_projeto, id_portfolio, titulo, descricao, data_inicio, data_fim, link):
+        self.id_projeto = id_projeto
+        self.id_portfolio = id_portfolio
+        self.titulo = titulo
+        self.descricao = descricao
+        self.data_inicio = data_inicio
+        self.data_fim = data_fim
+        self.link = link
+
+# Função para criar uma avaliação
+def criar_avaliacao():
+    id_avaliacao = len(avaliacoes) + 1
+    id_usuario_avaliado = input("ID do usuário avaliado: ")
+    id_usuario_avaliador = input("ID do usuário avaliador: ")
+    nota = int(input("Nota (de 1 a 5): "))
+    comentario = input("Comentário: ")
+    data_avaliacao = datetime.now().strftime("%Y-%m-%d")
+    
+    # Criando a avaliação
+    avaliacao = Avaliacao(id_avaliacao, id_usuario_avaliado, id_usuario_avaliador, nota, comentario, data_avaliacao)
+    avaliacoes.append(avaliacao)
+    print(f"\nAvaliação feita com sucesso!")
+
+    # Exibindo os dados da avaliação
+    print(f"ID da avaliação: {avaliacao.id_avaliacao}")
+    print(f"Usuário avaliado: {avaliacao.id_usuario_avaliado}")
+    print(f"Usuário avaliador: {avaliacao.id_usuario_avaliador}")
+    print(f"Nota: {avaliacao.nota}")
+    print(f"Comentário: {avaliacao.comentario}")
+    print(f"Data da avaliação: {avaliacao.data_avaliacao}")
+
+    # Exibir a lista de avaliações
+    listar_avaliacoes()
+
+# Classe para Avaliação
+class Avaliacao:
+    def __init__(self, id_avaliacao, id_usuario_avaliado, id_usuario_avaliador, nota, comentario, data_avaliacao):
+        self.id_avaliacao = id_avaliacao
+        self.id_usuario_avaliado = id_usuario_avaliado
+        self.id_usuario_avaliador = id_usuario_avaliador
+        self.nota = nota
+        self.comentario = comentario
+        self.data_avaliacao = data_avaliacao
+
+# Função para listar os usuários
+def listar_usuarios():
+    if not usuarios:
+        print("Nenhum usuário encontrado.")
+    else:
+        print("\n--- Lista de Usuários ---")
+        for usuario in usuarios:
+            print(f"ID: {usuario.id_usuario} | Nome: {usuario.nome} | E-mail: {usuario.email} | Tipo: {usuario.tipo_usuario} | Cadastro: {usuario.data_cadastro}")
+
+# Função para listar os portfólios
+def listar_portfolios():
+    if not portfolios:
+        print("Nenhum portfólio encontrado.")
+    else:
+        print("\n--- Lista de Portfólios ---")
+        for portfolio in portfolios:
+            print(f"ID: {portfolio.id_portfolio} | Título: {portfolio.titulo} | Descrição: {portfolio.descricao} | Data: {portfolio.data_cadastro}")
+
+# Função para listar os projetos
+def listar_projetos():
+    if not projetos:
+        print("Nenhum projeto encontrado.")
+    else:
+        print("\n--- Lista de Projetos ---")
+        for projeto in projetos:
+            print(f"ID: {projeto.id_projeto} | Título: {projeto.titulo} | Descrição: {projeto.descricao} | Data Início: {projeto.data_inicio} | Data Fim: {projeto.data_fim}")
+
+# Função para listar as avaliações
+def listar_avaliacoes():
+    if not avaliacoes:
+        print("Nenhuma avaliação encontrada.")
+    else:
+        print("\n--- Lista de Avaliações ---")
+        for avaliacao in avaliacoes:
+            print(f"ID Avaliação: {avaliacao.id_avaliacao} | Avaliado: {avaliacao.id_usuario_avaliado} | Avaliador: {avaliacao.id_usuario_avaliador} | Nota: {avaliacao.nota} | Comentário: {avaliacao.comentario} | Data: {avaliacao.data_avaliacao}")
+
+# Função para selecionar um item criado
+def selecionar_item(tipo):
+    if tipo == "usuario":
+        listar_usuarios()
+        id_selecionado = input("Digite o ID do usuário que deseja selecionar: ")
+        for usuario in usuarios:
+            if usuario.id_usuario == id_selecionado:
+                usuario.exibir_dados()
+                break
+    elif tipo == "portfolio":
+        listar_portfolios()
+        id_selecionado = input("Digite o ID do portfólio que deseja selecionar: ")
+        for portfolio in portfolios:
+            if portfolio.id_portfolio == id_selecionado:
+                print(f"ID do portfólio: {portfolio.id_portfolio} | Título: {portfolio.titulo}")
+                break
+    elif tipo == "projeto":
+        listar_projetos()
+        id_selecionado = input("Digite o ID do projeto que deseja selecionar: ")
+        for projeto in projetos:
+            if projeto.id_projeto == id_selecionado:
+                print(f"ID do projeto: {projeto.id_projeto} | Título: {projeto.titulo}")
+                break
+    elif tipo == "avaliacao":
+        listar_avaliacoes()
+        id_selecionado = input("Digite o ID da avaliação que deseja selecionar: ")
+        for avaliacao in avaliacoes:
+            if avaliacao.id_avaliacao == id_selecionado:
+                print(f"ID Avaliação: {avaliacao.id_avaliacao} | Nota: {avaliacao.nota} | Comentário: {avaliacao.comentario}")
+                break
+
+# Menu de opções
+def menu():
+    while True:
+        print("\n--- Menu ---")
+        print("1. Criar Usuário")
+        print("2. Criar Portfólio")
+        print("3. Criar Projeto")
+        print("4. Criar Avaliação")
+        print("5. Selecionar e Ver Usuário Criado")
+        print("6. Selecionar e Ver Portfólio Criado")
+        print("7. Selecionar e Ver Projeto Criado")
+        print("8. Selecionar e Ver Avaliação Criada")
+        print("9. Sair")
+        
+        opcao = input("Escolha uma opção: ")
+        
+        if opcao == '1':
+            criar_usuario()
+        elif opcao == '2':
+            criar_portfolio()
+        elif opcao == '3':
+            criar_projeto()
+        elif opcao == '4':
+            criar_avaliacao()
+        elif opcao == '5':
+            selecionar_item("usuario")
+        elif opcao == '6':
+            selecionar_item("portfolio")
+        elif opcao == '7':
+            selecionar_item("projeto")
+        elif opcao == '8':
+            selecionar_item("avaliacao")
+        elif opcao == '9':
+            print("Saindo...")
+            break
+        else:
+            print("Opção inválida! Tente novamente.")
+
+# Iniciar o menu
+menu()
+
